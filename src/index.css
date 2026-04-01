@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: var(--bg-primary);
+  --color-border-default: var(--border-default);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent-link: var(--accent-link);
+
+  --breakpoint-xs: 375px;
+
+  --font-dm-sans: "DM Sans", sans-serif;
+
+  --text-section: 1.125rem;
+  --text-section-md: 1.25rem;
+}
+
+:root {
+  --bg-primary: #f9f9f9;
+  --border-default: #d1d1d1;
+  --text-primary: #171717;
+  --text-secondary: #5f5f5f;
+  /* Blue accent family — links only */
+  --accent-link: #0072c8;
+}
+
+@custom-media --xs (width >=375px);
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  /* Request stylistic alternates broadly; unsupported features are ignored. */
+  font-feature-settings: "salt" 1, "ss01" 1, "ss03" 1;
+  font-variant-alternates: styleset(ss03);
+}
+
+/* Apply directly where DM Sans is explicitly used to avoid inheritance resets. */
+.font-dm-sans {
+  font-feature-settings: "salt" 1, "ss01" 1, "ss03" 1;
+  font-variant-alternates: styleset(ss03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
